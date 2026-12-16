@@ -1,0 +1,117 @@
+{
+	"name": "ssr-helpers",
+	"url": "file:///fixtures/ssr-helpers.js",
+	"code": "__vite_ssr_exportName__(\"x\", () => { try { return x } catch {} });\nconst __vite_ssr_import_0__ = await __vite_ssr_import__(\"dep\", {importedNames:[\"value\"]});\nconst v = __vite_ssr_import_0__.value.inner;\nconst x = (0, __vite_ssr_import_0__.value) + 1;\n__vite_ssr_exports__.y = x;\nconst __vite_ssr_export_default__ = 3;\nif (__vite_ssr_import_meta__.vitest) { const inSource = 1; }\n__vite_ssr_import_meta__.env = {};\nconst React = __vite__cjsImport0_react.__esModule ? __vite__cjsImport0_react.default : __vite__cjsImport0_react;\n",
+	"map": null,
+	"functions": [],
+	"wrapperLength": 0,
+	"expected": {
+		"/fixtures/ssr-helpers.js": {
+			"path": "/fixtures/ssr-helpers.js",
+			"statementMap": {
+				"0": {
+					"start": {
+						"line": 1,
+						"column": 0
+					},
+					"end": {
+						"line": 1,
+						"column": null
+					}
+				},
+				"1": {
+					"start": {
+						"line": 1,
+						"column": 37
+					},
+					"end": {
+						"line": 1,
+						"column": 62
+					}
+				},
+				"2": {
+					"start": {
+						"line": 1,
+						"column": 43
+					},
+					"end": {
+						"line": 1,
+						"column": 51
+					}
+				},
+				"3": {
+					"start": {
+						"line": 4,
+						"column": 10
+					},
+					"end": {
+						"line": 4,
+						"column": 46
+					}
+				},
+				"4": {
+					"start": {
+						"line": 9,
+						"column": 14
+					},
+					"end": {
+						"line": 9,
+						"column": 111
+					}
+				}
+			},
+			"fnMap": {
+				"0": {
+					"name": "(anonymous_0)",
+					"decl": {
+						"start": {
+							"line": 1,
+							"column": 29
+						},
+						"end": {
+							"line": 1,
+							"column": 30
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 1,
+							"column": 35
+						},
+						"end": {
+							"line": 1,
+							"column": 64
+						}
+					},
+					"line": 1
+				}
+			},
+			"branchMap": {},
+			"s": {
+				"0": 0,
+				"1": 0,
+				"2": 0,
+				"3": 0,
+				"4": 0
+			},
+			"f": {
+				"0": 0
+			},
+			"b": {},
+			"meta": {
+				"lastBranch": 0,
+				"lastFunction": 1,
+				"lastStatement": 5,
+				"seen": {
+					"s:1:0:1:Infinity": 0,
+					"f:1:29:1:30": 0,
+					"s:1:37:1:62": 1,
+					"s:1:43:1:51": 2,
+					"s:4:10:4:46": 3,
+					"s:9:14:9:111": 4
+				},
+				"fnNames": {}
+			}
+		}
+	}
+}

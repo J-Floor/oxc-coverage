@@ -45,6 +45,7 @@
 //! * `get_mapping.rs`:       Istanbul `getMapping` position resolution.
 //! * `sources.rs`:           `sources` / `sourceRoot` to coverage path resolution.
 //! * `context.rs`:           Lookup context and caches.
+//! * `trace.rs`:             `@jridgewell/trace-mapping` lookups for V8 conversion.
 
 mod apply;
 mod context;
@@ -55,6 +56,7 @@ mod position_remapper;
 mod remap;
 mod sources;
 mod store;
+pub mod trace;
 
 pub use crate::{
     options::RemapOptions,

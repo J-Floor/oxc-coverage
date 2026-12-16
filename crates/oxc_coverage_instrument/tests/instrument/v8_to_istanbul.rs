@@ -472,21 +472,30 @@ fn real_v8_logical_assignment() {
 }
 
 #[test]
-fn corrupted_inline_source_map_silently_skipped() {
-    // A malformed base64 payload should be silently ignored rather than
-    // erroring or panicking. The function returns FileCoverage with no
-    // inputSourceMap attached, and the rest of the conversion proceeds as
-    // if no inline map were present. Pinning this prevents future drift
-    // toward fail-loud behavior that would break otherwise-valid coverage
-    // on a single bad map line.
+fn corrupted_inline_source_map_is_an_error() {
+    // A malformed inline map must not be dropped: coverage converted without
+    // it would report generated positions as if they were original ones.
     let source =
         "const x = 1;\n//# sourceMappingURL=data:application/json;base64,!!!not-base64!!!\n";
     let end = byte_len(source);
     let functions = vec![function("", vec![range(0, end, 1)], false)];
 
-    let fc = v8_to_istanbul(source, "bad-map.js", &functions, 0).unwrap();
-    assert!(fc.input_source_map.is_none(), "corrupt inline map must not produce inputSourceMap");
-    assert!(fc.s.values().any(|&c| c == 1), "rest of coverage still resolves");
+    let err = v8_to_istanbul(source, "bad-map.js", &functions, 0)
+        .expect_err("a corrupt inline map must be reported");
+    assert!(matches!(err, V8ToIstanbulError::SourceMap(_)), "got {err:?}");
+}
+
+#[test]
+fn loader_map_that_is_not_json_is_an_error() {
+    let source = "const x = 1;\n//# sourceMappingURL=app.js.map\n";
+    let end = byte_len(source);
+    let functions = vec![function("", vec![range(0, end, 1)], false)];
+
+    let err = v8_to_istanbul_with_loader(source, "app.js", &functions, 0, |_| {
+        Some("{not json".to_owned())
+    })
+    .expect_err("a loaded map that is not JSON must be reported");
+    assert!(matches!(err, V8ToIstanbulError::SourceMap(_)), "got {err:?}");
 }
 
 #[test]
@@ -918,7 +927,9 @@ fn parse_error_propagates_as_v8_to_istanbul_error() {
 
     let err = v8_to_istanbul(invalid, "broken.js", &functions, 0)
         .expect_err("invalid source must return a Parse error");
-    let V8ToIstanbulError::Parse(message) = err;
+    let V8ToIstanbulError::Parse(message) = err else {
+        panic!("expected a Parse error, got {err:?}");
+    };
     assert!(
         !message.is_empty(),
         "parse error must carry the underlying diagnostic, got empty string",

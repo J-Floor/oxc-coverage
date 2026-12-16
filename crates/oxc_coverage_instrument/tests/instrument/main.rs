@@ -5,6 +5,7 @@
 
 #[cfg(feature = "ast-api")]
 mod ast_api;
+mod ast_v8;
 mod callback_argument_names;
 mod common;
 mod compat_profile;

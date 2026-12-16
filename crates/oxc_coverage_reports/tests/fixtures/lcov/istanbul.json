@@ -1,0 +1,1632 @@
+{
+	"root": "/project",
+	"map": {
+		"/project/src/z.ts": {
+			"path": "/project/src/z.ts",
+			"statementMap": {
+				"0": {
+					"start": {
+						"line": 1,
+						"column": 0
+					},
+					"end": {
+						"line": 1,
+						"column": 3
+					}
+				},
+				"1": {
+					"start": {
+						"line": 2,
+						"column": 1
+					},
+					"end": {
+						"line": 2,
+						"column": 4
+					}
+				},
+				"2": {
+					"start": {
+						"line": 3,
+						"column": 2
+					},
+					"end": {
+						"line": 3,
+						"column": 5
+					}
+				},
+				"3": {
+					"start": {
+						"line": 4,
+						"column": 3
+					},
+					"end": {
+						"line": 4,
+						"column": 6
+					}
+				},
+				"4": {
+					"start": {
+						"line": 5,
+						"column": 4
+					},
+					"end": {
+						"line": 5,
+						"column": 7
+					}
+				},
+				"5": {
+					"start": {
+						"line": 6,
+						"column": 5
+					},
+					"end": {
+						"line": 6,
+						"column": 8
+					}
+				},
+				"6": {
+					"start": {
+						"line": 7,
+						"column": 6
+					},
+					"end": {
+						"line": 7,
+						"column": 9
+					}
+				},
+				"7": {
+					"start": {
+						"line": 1,
+						"column": 7
+					},
+					"end": {
+						"line": 1,
+						"column": 10
+					}
+				},
+				"8": {
+					"start": {
+						"line": 2,
+						"column": 8
+					},
+					"end": {
+						"line": 2,
+						"column": 11
+					}
+				},
+				"9": {
+					"start": {
+						"line": 3,
+						"column": 9
+					},
+					"end": {
+						"line": 3,
+						"column": 12
+					}
+				},
+				"10": {
+					"start": {
+						"line": 4,
+						"column": 10
+					},
+					"end": {
+						"line": 4,
+						"column": 13
+					}
+				},
+				"11": {
+					"start": {
+						"line": 5,
+						"column": 11
+					},
+					"end": {
+						"line": 5,
+						"column": 14
+					}
+				}
+			},
+			"fnMap": {
+				"0": {
+					"name": "(anonymous_0)",
+					"decl": {
+						"start": {
+							"line": 2,
+							"column": 0
+						},
+						"end": {
+							"line": 2,
+							"column": 1
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 2,
+							"column": 2
+						},
+						"end": {
+							"line": 4,
+							"column": null
+						}
+					},
+					"line": 2
+				},
+				"1": {
+					"name": "named",
+					"decl": {
+						"start": {
+							"line": 5,
+							"column": 9
+						},
+						"end": {
+							"line": 5,
+							"column": 14
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 5,
+							"column": 15
+						},
+						"end": {
+							"line": 6,
+							"column": 1
+						}
+					},
+					"line": 5
+				}
+			},
+			"branchMap": {
+				"0": {
+					"loc": {
+						"start": {
+							"line": 3,
+							"column": 0
+						},
+						"end": {
+							"line": 6,
+							"column": 1
+						}
+					},
+					"type": "if",
+					"locations": [
+						{
+							"start": {
+								"line": 3,
+								"column": 0
+							},
+							"end": {
+								"line": 6,
+								"column": 1
+							}
+						},
+						{
+							"start": {},
+							"end": {}
+						}
+					],
+					"line": 3
+				},
+				"1": {
+					"loc": {
+						"start": {
+							"line": 7,
+							"column": 4
+						},
+						"end": {
+							"line": 7,
+							"column": 20
+						}
+					},
+					"type": "binary-expr",
+					"locations": [
+						{
+							"start": {
+								"line": 7,
+								"column": 4
+							},
+							"end": {
+								"line": 7,
+								"column": 8
+							}
+						},
+						{
+							"start": {
+								"line": 7,
+								"column": 12
+							},
+							"end": {
+								"line": 7,
+								"column": 20
+							}
+						}
+					],
+					"line": 7
+				}
+			},
+			"s": {
+				"0": 0,
+				"1": 1,
+				"2": 2,
+				"3": 0,
+				"4": 1,
+				"5": 2,
+				"6": 0,
+				"7": 1,
+				"8": 2,
+				"9": 0,
+				"10": 1,
+				"11": 2
+			},
+			"f": {
+				"0": 1,
+				"1": 0
+			},
+			"b": {
+				"0": [
+					1,
+					0
+				],
+				"1": [
+					0,
+					0
+				]
+			}
+		},
+		"/project/src/a-b/x.ts": {
+			"path": "/project/src/a-b/x.ts",
+			"statementMap": {
+				"0": {
+					"start": {
+						"line": 1,
+						"column": 0
+					},
+					"end": {
+						"line": 1,
+						"column": 3
+					}
+				},
+				"1": {
+					"start": {
+						"line": 2,
+						"column": 1
+					},
+					"end": {
+						"line": 2,
+						"column": 4
+					}
+				},
+				"2": {
+					"start": {
+						"line": 3,
+						"column": 2
+					},
+					"end": {
+						"line": 3,
+						"column": 5
+					}
+				},
+				"3": {
+					"start": {
+						"line": 4,
+						"column": 3
+					},
+					"end": {
+						"line": 4,
+						"column": 6
+					}
+				},
+				"4": {
+					"start": {
+						"line": 5,
+						"column": 4
+					},
+					"end": {
+						"line": 5,
+						"column": 7
+					}
+				},
+				"5": {
+					"start": {
+						"line": 6,
+						"column": 5
+					},
+					"end": {
+						"line": 6,
+						"column": 8
+					}
+				},
+				"6": {
+					"start": {
+						"line": 7,
+						"column": 6
+					},
+					"end": {
+						"line": 7,
+						"column": 9
+					}
+				},
+				"7": {
+					"start": {
+						"line": 1,
+						"column": 7
+					},
+					"end": {
+						"line": 1,
+						"column": 10
+					}
+				},
+				"8": {
+					"start": {
+						"line": 2,
+						"column": 8
+					},
+					"end": {
+						"line": 2,
+						"column": 11
+					}
+				},
+				"9": {
+					"start": {
+						"line": 3,
+						"column": 9
+					},
+					"end": {
+						"line": 3,
+						"column": 12
+					}
+				},
+				"10": {
+					"start": {
+						"line": 4,
+						"column": 10
+					},
+					"end": {
+						"line": 4,
+						"column": 13
+					}
+				},
+				"11": {
+					"start": {
+						"line": 5,
+						"column": 11
+					},
+					"end": {
+						"line": 5,
+						"column": 14
+					}
+				}
+			},
+			"fnMap": {
+				"0": {
+					"name": "(anonymous_0)",
+					"decl": {
+						"start": {
+							"line": 2,
+							"column": 0
+						},
+						"end": {
+							"line": 2,
+							"column": 1
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 2,
+							"column": 2
+						},
+						"end": {
+							"line": 4,
+							"column": null
+						}
+					},
+					"line": 2
+				},
+				"1": {
+					"name": "named",
+					"decl": {
+						"start": {
+							"line": 5,
+							"column": 9
+						},
+						"end": {
+							"line": 5,
+							"column": 14
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 5,
+							"column": 15
+						},
+						"end": {
+							"line": 6,
+							"column": 1
+						}
+					},
+					"line": 5
+				}
+			},
+			"branchMap": {
+				"0": {
+					"loc": {
+						"start": {
+							"line": 3,
+							"column": 0
+						},
+						"end": {
+							"line": 6,
+							"column": 1
+						}
+					},
+					"type": "if",
+					"locations": [
+						{
+							"start": {
+								"line": 3,
+								"column": 0
+							},
+							"end": {
+								"line": 6,
+								"column": 1
+							}
+						},
+						{
+							"start": {},
+							"end": {}
+						}
+					],
+					"line": 3
+				},
+				"1": {
+					"loc": {
+						"start": {
+							"line": 7,
+							"column": 4
+						},
+						"end": {
+							"line": 7,
+							"column": 20
+						}
+					},
+					"type": "binary-expr",
+					"locations": [
+						{
+							"start": {
+								"line": 7,
+								"column": 4
+							},
+							"end": {
+								"line": 7,
+								"column": 8
+							}
+						},
+						{
+							"start": {
+								"line": 7,
+								"column": 12
+							},
+							"end": {
+								"line": 7,
+								"column": 20
+							}
+						}
+					],
+					"line": 7
+				}
+			},
+			"s": {
+				"0": 0,
+				"1": 2,
+				"2": 1,
+				"3": 0,
+				"4": 2,
+				"5": 1,
+				"6": 0,
+				"7": 2,
+				"8": 1,
+				"9": 0,
+				"10": 2,
+				"11": 1
+			},
+			"f": {
+				"0": 2,
+				"1": 0
+			},
+			"b": {
+				"0": [
+					2,
+					0
+				],
+				"1": [
+					0,
+					0
+				]
+			}
+		},
+		"/project/src/a/y.ts": {
+			"path": "/project/src/a/y.ts",
+			"statementMap": {
+				"0": {
+					"start": {
+						"line": 1,
+						"column": 0
+					},
+					"end": {
+						"line": 1,
+						"column": 3
+					}
+				},
+				"1": {
+					"start": {
+						"line": 2,
+						"column": 1
+					},
+					"end": {
+						"line": 2,
+						"column": 4
+					}
+				},
+				"2": {
+					"start": {
+						"line": 3,
+						"column": 2
+					},
+					"end": {
+						"line": 3,
+						"column": 5
+					}
+				},
+				"3": {
+					"start": {
+						"line": 4,
+						"column": 3
+					},
+					"end": {
+						"line": 4,
+						"column": 6
+					}
+				},
+				"4": {
+					"start": {
+						"line": 5,
+						"column": 4
+					},
+					"end": {
+						"line": 5,
+						"column": 7
+					}
+				},
+				"5": {
+					"start": {
+						"line": 6,
+						"column": 5
+					},
+					"end": {
+						"line": 6,
+						"column": 8
+					}
+				},
+				"6": {
+					"start": {
+						"line": 7,
+						"column": 6
+					},
+					"end": {
+						"line": 7,
+						"column": 9
+					}
+				},
+				"7": {
+					"start": {
+						"line": 1,
+						"column": 7
+					},
+					"end": {
+						"line": 1,
+						"column": 10
+					}
+				},
+				"8": {
+					"start": {
+						"line": 2,
+						"column": 8
+					},
+					"end": {
+						"line": 2,
+						"column": 11
+					}
+				},
+				"9": {
+					"start": {
+						"line": 3,
+						"column": 9
+					},
+					"end": {
+						"line": 3,
+						"column": 12
+					}
+				},
+				"10": {
+					"start": {
+						"line": 4,
+						"column": 10
+					},
+					"end": {
+						"line": 4,
+						"column": 13
+					}
+				},
+				"11": {
+					"start": {
+						"line": 5,
+						"column": 11
+					},
+					"end": {
+						"line": 5,
+						"column": 14
+					}
+				}
+			},
+			"fnMap": {
+				"0": {
+					"name": "(anonymous_0)",
+					"decl": {
+						"start": {
+							"line": 2,
+							"column": 0
+						},
+						"end": {
+							"line": 2,
+							"column": 1
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 2,
+							"column": 2
+						},
+						"end": {
+							"line": 4,
+							"column": null
+						}
+					},
+					"line": 2
+				},
+				"1": {
+					"name": "named",
+					"decl": {
+						"start": {
+							"line": 5,
+							"column": 9
+						},
+						"end": {
+							"line": 5,
+							"column": 14
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 5,
+							"column": 15
+						},
+						"end": {
+							"line": 6,
+							"column": 1
+						}
+					},
+					"line": 5
+				}
+			},
+			"branchMap": {
+				"0": {
+					"loc": {
+						"start": {
+							"line": 3,
+							"column": 0
+						},
+						"end": {
+							"line": 6,
+							"column": 1
+						}
+					},
+					"type": "if",
+					"locations": [
+						{
+							"start": {
+								"line": 3,
+								"column": 0
+							},
+							"end": {
+								"line": 6,
+								"column": 1
+							}
+						},
+						{
+							"start": {},
+							"end": {}
+						}
+					],
+					"line": 3
+				},
+				"1": {
+					"loc": {
+						"start": {
+							"line": 7,
+							"column": 4
+						},
+						"end": {
+							"line": 7,
+							"column": 20
+						}
+					},
+					"type": "binary-expr",
+					"locations": [
+						{
+							"start": {
+								"line": 7,
+								"column": 4
+							},
+							"end": {
+								"line": 7,
+								"column": 8
+							}
+						},
+						{
+							"start": {
+								"line": 7,
+								"column": 12
+							},
+							"end": {
+								"line": 7,
+								"column": 20
+							}
+						}
+					],
+					"line": 7
+				}
+			},
+			"s": {
+				"0": 0,
+				"1": 0,
+				"2": 0,
+				"3": 0,
+				"4": 0,
+				"5": 0,
+				"6": 0,
+				"7": 0,
+				"8": 0,
+				"9": 0,
+				"10": 0,
+				"11": 0
+			},
+			"f": {
+				"0": 3,
+				"1": 0
+			},
+			"b": {
+				"0": [
+					3,
+					0
+				],
+				"1": [
+					0,
+					0
+				]
+			}
+		},
+		"/project/src/a.ts": {
+			"path": "/project/src/a.ts",
+			"statementMap": {
+				"0": {
+					"start": {
+						"line": 1,
+						"column": 0
+					},
+					"end": {
+						"line": 1,
+						"column": 3
+					}
+				},
+				"1": {
+					"start": {
+						"line": 2,
+						"column": 1
+					},
+					"end": {
+						"line": 2,
+						"column": 4
+					}
+				},
+				"2": {
+					"start": {
+						"line": 3,
+						"column": 2
+					},
+					"end": {
+						"line": 3,
+						"column": 5
+					}
+				},
+				"3": {
+					"start": {
+						"line": 4,
+						"column": 3
+					},
+					"end": {
+						"line": 4,
+						"column": 6
+					}
+				},
+				"4": {
+					"start": {
+						"line": 5,
+						"column": 4
+					},
+					"end": {
+						"line": 5,
+						"column": 7
+					}
+				},
+				"5": {
+					"start": {
+						"line": 6,
+						"column": 5
+					},
+					"end": {
+						"line": 6,
+						"column": 8
+					}
+				},
+				"6": {
+					"start": {
+						"line": 7,
+						"column": 6
+					},
+					"end": {
+						"line": 7,
+						"column": 9
+					}
+				},
+				"7": {
+					"start": {
+						"line": 1,
+						"column": 7
+					},
+					"end": {
+						"line": 1,
+						"column": 10
+					}
+				},
+				"8": {
+					"start": {
+						"line": 2,
+						"column": 8
+					},
+					"end": {
+						"line": 2,
+						"column": 11
+					}
+				},
+				"9": {
+					"start": {
+						"line": 3,
+						"column": 9
+					},
+					"end": {
+						"line": 3,
+						"column": 12
+					}
+				},
+				"10": {
+					"start": {
+						"line": 4,
+						"column": 10
+					},
+					"end": {
+						"line": 4,
+						"column": 13
+					}
+				},
+				"11": {
+					"start": {
+						"line": 5,
+						"column": 11
+					},
+					"end": {
+						"line": 5,
+						"column": 14
+					}
+				}
+			},
+			"fnMap": {
+				"0": {
+					"name": "(anonymous_0)",
+					"decl": {
+						"start": {
+							"line": 2,
+							"column": 0
+						},
+						"end": {
+							"line": 2,
+							"column": 1
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 2,
+							"column": 2
+						},
+						"end": {
+							"line": 4,
+							"column": null
+						}
+					},
+					"line": 2
+				},
+				"1": {
+					"name": "named",
+					"decl": {
+						"start": {
+							"line": 5,
+							"column": 9
+						},
+						"end": {
+							"line": 5,
+							"column": 14
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 5,
+							"column": 15
+						},
+						"end": {
+							"line": 6,
+							"column": 1
+						}
+					},
+					"line": 5
+				}
+			},
+			"branchMap": {
+				"0": {
+					"loc": {
+						"start": {
+							"line": 3,
+							"column": 0
+						},
+						"end": {
+							"line": 6,
+							"column": 1
+						}
+					},
+					"type": "if",
+					"locations": [
+						{
+							"start": {
+								"line": 3,
+								"column": 0
+							},
+							"end": {
+								"line": 6,
+								"column": 1
+							}
+						},
+						{
+							"start": {},
+							"end": {}
+						}
+					],
+					"line": 3
+				},
+				"1": {
+					"loc": {
+						"start": {
+							"line": 7,
+							"column": 4
+						},
+						"end": {
+							"line": 7,
+							"column": 20
+						}
+					},
+					"type": "binary-expr",
+					"locations": [
+						{
+							"start": {
+								"line": 7,
+								"column": 4
+							},
+							"end": {
+								"line": 7,
+								"column": 8
+							}
+						},
+						{
+							"start": {
+								"line": 7,
+								"column": 12
+							},
+							"end": {
+								"line": 7,
+								"column": 20
+							}
+						}
+					],
+					"line": 7
+				}
+			},
+			"s": {
+				"0": 0,
+				"1": 1,
+				"2": 2,
+				"3": 0,
+				"4": 1,
+				"5": 2,
+				"6": 0,
+				"7": 1,
+				"8": 2,
+				"9": 0,
+				"10": 1,
+				"11": 2
+			},
+			"f": {
+				"0": 4,
+				"1": 0
+			},
+			"b": {
+				"0": [
+					4,
+					0
+				],
+				"1": [
+					0,
+					0
+				]
+			}
+		},
+		"/project/convex/m.ts": {
+			"path": "/project/convex/m.ts",
+			"statementMap": {
+				"0": {
+					"start": {
+						"line": 1,
+						"column": 0
+					},
+					"end": {
+						"line": 1,
+						"column": 3
+					}
+				},
+				"1": {
+					"start": {
+						"line": 2,
+						"column": 1
+					},
+					"end": {
+						"line": 2,
+						"column": 4
+					}
+				},
+				"2": {
+					"start": {
+						"line": 3,
+						"column": 2
+					},
+					"end": {
+						"line": 3,
+						"column": 5
+					}
+				},
+				"3": {
+					"start": {
+						"line": 4,
+						"column": 3
+					},
+					"end": {
+						"line": 4,
+						"column": 6
+					}
+				},
+				"4": {
+					"start": {
+						"line": 5,
+						"column": 4
+					},
+					"end": {
+						"line": 5,
+						"column": 7
+					}
+				},
+				"5": {
+					"start": {
+						"line": 6,
+						"column": 5
+					},
+					"end": {
+						"line": 6,
+						"column": 8
+					}
+				},
+				"6": {
+					"start": {
+						"line": 7,
+						"column": 6
+					},
+					"end": {
+						"line": 7,
+						"column": 9
+					}
+				},
+				"7": {
+					"start": {
+						"line": 1,
+						"column": 7
+					},
+					"end": {
+						"line": 1,
+						"column": 10
+					}
+				},
+				"8": {
+					"start": {
+						"line": 2,
+						"column": 8
+					},
+					"end": {
+						"line": 2,
+						"column": 11
+					}
+				},
+				"9": {
+					"start": {
+						"line": 3,
+						"column": 9
+					},
+					"end": {
+						"line": 3,
+						"column": 12
+					}
+				},
+				"10": {
+					"start": {
+						"line": 4,
+						"column": 10
+					},
+					"end": {
+						"line": 4,
+						"column": 13
+					}
+				},
+				"11": {
+					"start": {
+						"line": 5,
+						"column": 11
+					},
+					"end": {
+						"line": 5,
+						"column": 14
+					}
+				}
+			},
+			"fnMap": {
+				"0": {
+					"name": "(anonymous_0)",
+					"decl": {
+						"start": {
+							"line": 2,
+							"column": 0
+						},
+						"end": {
+							"line": 2,
+							"column": 1
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 2,
+							"column": 2
+						},
+						"end": {
+							"line": 4,
+							"column": null
+						}
+					},
+					"line": 2
+				},
+				"1": {
+					"name": "named",
+					"decl": {
+						"start": {
+							"line": 5,
+							"column": 9
+						},
+						"end": {
+							"line": 5,
+							"column": 14
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 5,
+							"column": 15
+						},
+						"end": {
+							"line": 6,
+							"column": 1
+						}
+					},
+					"line": 5
+				}
+			},
+			"branchMap": {
+				"0": {
+					"loc": {
+						"start": {
+							"line": 3,
+							"column": 0
+						},
+						"end": {
+							"line": 6,
+							"column": 1
+						}
+					},
+					"type": "if",
+					"locations": [
+						{
+							"start": {
+								"line": 3,
+								"column": 0
+							},
+							"end": {
+								"line": 6,
+								"column": 1
+							}
+						},
+						{
+							"start": {},
+							"end": {}
+						}
+					],
+					"line": 3
+				},
+				"1": {
+					"loc": {
+						"start": {
+							"line": 7,
+							"column": 4
+						},
+						"end": {
+							"line": 7,
+							"column": 20
+						}
+					},
+					"type": "binary-expr",
+					"locations": [
+						{
+							"start": {
+								"line": 7,
+								"column": 4
+							},
+							"end": {
+								"line": 7,
+								"column": 8
+							}
+						},
+						{
+							"start": {
+								"line": 7,
+								"column": 12
+							},
+							"end": {
+								"line": 7,
+								"column": 20
+							}
+						}
+					],
+					"line": 7
+				}
+			},
+			"s": {
+				"0": 0,
+				"1": 2,
+				"2": 1,
+				"3": 0,
+				"4": 2,
+				"5": 1,
+				"6": 0,
+				"7": 2,
+				"8": 1,
+				"9": 0,
+				"10": 2,
+				"11": 1
+			},
+			"f": {
+				"0": 5,
+				"1": 0
+			},
+			"b": {
+				"0": [
+					5,
+					0
+				],
+				"1": [
+					0,
+					0
+				]
+			}
+		},
+		"/project/src/a/b/c.ts": {
+			"path": "/project/src/a/b/c.ts",
+			"statementMap": {
+				"0": {
+					"start": {
+						"line": 1,
+						"column": 0
+					},
+					"end": {
+						"line": 1,
+						"column": 3
+					}
+				},
+				"1": {
+					"start": {
+						"line": 2,
+						"column": 1
+					},
+					"end": {
+						"line": 2,
+						"column": 4
+					}
+				},
+				"2": {
+					"start": {
+						"line": 3,
+						"column": 2
+					},
+					"end": {
+						"line": 3,
+						"column": 5
+					}
+				},
+				"3": {
+					"start": {
+						"line": 4,
+						"column": 3
+					},
+					"end": {
+						"line": 4,
+						"column": 6
+					}
+				},
+				"4": {
+					"start": {
+						"line": 5,
+						"column": 4
+					},
+					"end": {
+						"line": 5,
+						"column": 7
+					}
+				},
+				"5": {
+					"start": {
+						"line": 6,
+						"column": 5
+					},
+					"end": {
+						"line": 6,
+						"column": 8
+					}
+				},
+				"6": {
+					"start": {
+						"line": 7,
+						"column": 6
+					},
+					"end": {
+						"line": 7,
+						"column": 9
+					}
+				},
+				"7": {
+					"start": {
+						"line": 1,
+						"column": 7
+					},
+					"end": {
+						"line": 1,
+						"column": 10
+					}
+				},
+				"8": {
+					"start": {
+						"line": 2,
+						"column": 8
+					},
+					"end": {
+						"line": 2,
+						"column": 11
+					}
+				},
+				"9": {
+					"start": {
+						"line": 3,
+						"column": 9
+					},
+					"end": {
+						"line": 3,
+						"column": 12
+					}
+				},
+				"10": {
+					"start": {
+						"line": 4,
+						"column": 10
+					},
+					"end": {
+						"line": 4,
+						"column": 13
+					}
+				},
+				"11": {
+					"start": {
+						"line": 5,
+						"column": 11
+					},
+					"end": {
+						"line": 5,
+						"column": 14
+					}
+				}
+			},
+			"fnMap": {
+				"0": {
+					"name": "(anonymous_0)",
+					"decl": {
+						"start": {
+							"line": 2,
+							"column": 0
+						},
+						"end": {
+							"line": 2,
+							"column": 1
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 2,
+							"column": 2
+						},
+						"end": {
+							"line": 4,
+							"column": null
+						}
+					},
+					"line": 2
+				},
+				"1": {
+					"name": "named",
+					"decl": {
+						"start": {
+							"line": 5,
+							"column": 9
+						},
+						"end": {
+							"line": 5,
+							"column": 14
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 5,
+							"column": 15
+						},
+						"end": {
+							"line": 6,
+							"column": 1
+						}
+					},
+					"line": 5
+				}
+			},
+			"branchMap": {
+				"0": {
+					"loc": {
+						"start": {
+							"line": 3,
+							"column": 0
+						},
+						"end": {
+							"line": 6,
+							"column": 1
+						}
+					},
+					"type": "if",
+					"locations": [
+						{
+							"start": {
+								"line": 3,
+								"column": 0
+							},
+							"end": {
+								"line": 6,
+								"column": 1
+							}
+						},
+						{
+							"start": {},
+							"end": {}
+						}
+					],
+					"line": 3
+				},
+				"1": {
+					"loc": {
+						"start": {
+							"line": 7,
+							"column": 4
+						},
+						"end": {
+							"line": 7,
+							"column": 20
+						}
+					},
+					"type": "binary-expr",
+					"locations": [
+						{
+							"start": {
+								"line": 7,
+								"column": 4
+							},
+							"end": {
+								"line": 7,
+								"column": 8
+							}
+						},
+						{
+							"start": {
+								"line": 7,
+								"column": 12
+							},
+							"end": {
+								"line": 7,
+								"column": 20
+							}
+						}
+					],
+					"line": 7
+				}
+			},
+			"s": {
+				"0": 0,
+				"1": 0,
+				"2": 0,
+				"3": 0,
+				"4": 0,
+				"5": 0,
+				"6": 0,
+				"7": 0,
+				"8": 0,
+				"9": 0,
+				"10": 0,
+				"11": 0
+			},
+			"f": {
+				"0": 6,
+				"1": 0
+			},
+			"b": {
+				"0": [
+					6,
+					0
+				],
+				"1": [
+					0,
+					0
+				]
+			}
+		}
+	},
+	"lcov": "TN:\nSF:convex/m.ts\nFN:2,(anonymous_0)\nFN:5,named\nFNF:2\nFNH:1\nFNDA:5,(anonymous_0)\nFNDA:0,named\nDA:1,2\nDA:2,2\nDA:3,1\nDA:4,2\nDA:5,2\nDA:6,1\nDA:7,0\nLF:7\nLH:6\nBRDA:3,0,0,5\nBRDA:3,0,1,0\nBRDA:7,1,0,0\nBRDA:7,1,1,0\nBRF:4\nBRH:1\nend_of_record\nTN:\nSF:src/a.ts\nFN:2,(anonymous_0)\nFN:5,named\nFNF:2\nFNH:1\nFNDA:4,(anonymous_0)\nFNDA:0,named\nDA:1,1\nDA:2,2\nDA:3,2\nDA:4,1\nDA:5,2\nDA:6,2\nDA:7,0\nLF:7\nLH:6\nBRDA:3,0,0,4\nBRDA:3,0,1,0\nBRDA:7,1,0,0\nBRDA:7,1,1,0\nBRF:4\nBRH:1\nend_of_record\nTN:\nSF:src/z.ts\nFN:2,(anonymous_0)\nFN:5,named\nFNF:2\nFNH:1\nFNDA:1,(anonymous_0)\nFNDA:0,named\nDA:1,1\nDA:2,2\nDA:3,2\nDA:4,1\nDA:5,2\nDA:6,2\nDA:7,0\nLF:7\nLH:6\nBRDA:3,0,0,1\nBRDA:3,0,1,0\nBRDA:7,1,0,0\nBRDA:7,1,1,0\nBRF:4\nBRH:1\nend_of_record\nTN:\nSF:src/a/y.ts\nFN:2,(anonymous_0)\nFN:5,named\nFNF:2\nFNH:1\nFNDA:3,(anonymous_0)\nFNDA:0,named\nDA:1,0\nDA:2,0\nDA:3,0\nDA:4,0\nDA:5,0\nDA:6,0\nDA:7,0\nLF:7\nLH:0\nBRDA:3,0,0,3\nBRDA:3,0,1,0\nBRDA:7,1,0,0\nBRDA:7,1,1,0\nBRF:4\nBRH:1\nend_of_record\nTN:\nSF:src/a-b/x.ts\nFN:2,(anonymous_0)\nFN:5,named\nFNF:2\nFNH:1\nFNDA:2,(anonymous_0)\nFNDA:0,named\nDA:1,2\nDA:2,2\nDA:3,1\nDA:4,2\nDA:5,2\nDA:6,1\nDA:7,0\nLF:7\nLH:6\nBRDA:3,0,0,2\nBRDA:3,0,1,0\nBRDA:7,1,0,0\nBRDA:7,1,1,0\nBRF:4\nBRH:1\nend_of_record\nTN:\nSF:src/a/b/c.ts\nFN:2,(anonymous_0)\nFN:5,named\nFNF:2\nFNH:1\nFNDA:6,(anonymous_0)\nFNDA:0,named\nDA:1,0\nDA:2,0\nDA:3,0\nDA:4,0\nDA:5,0\nDA:6,0\nDA:7,0\nLF:7\nLH:0\nBRDA:3,0,0,6\nBRDA:3,0,1,0\nBRDA:7,1,0,0\nBRDA:7,1,1,0\nBRF:4\nBRH:1\nend_of_record\n"
+}

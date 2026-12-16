@@ -1,0 +1,76 @@
+{
+	"name": "use-strict",
+	"url": "file:///fixtures/use-strict.js",
+	"code": "\"use strict\";\n\"use client\";\nconst a = 1;\n",
+	"map": null,
+	"functions": [
+		{
+			"functionName": "",
+			"ranges": [
+				{
+					"startOffset": 0,
+					"endOffset": 192,
+					"count": 1
+				}
+			],
+			"isBlockCoverage": true
+		},
+		{
+			"functionName": "",
+			"ranges": [
+				{
+					"startOffset": 14,
+					"endOffset": 191,
+					"count": 1
+				}
+			],
+			"isBlockCoverage": true
+		}
+	],
+	"wrapperLength": 148,
+	"expected": {
+		"/fixtures/use-strict.js": {
+			"path": "/fixtures/use-strict.js",
+			"statementMap": {
+				"0": {
+					"start": {
+						"line": 2,
+						"column": 0
+					},
+					"end": {
+						"line": 2,
+						"column": null
+					}
+				},
+				"1": {
+					"start": {
+						"line": 3,
+						"column": 10
+					},
+					"end": {
+						"line": 3,
+						"column": 11
+					}
+				}
+			},
+			"fnMap": {},
+			"branchMap": {},
+			"s": {
+				"0": 1,
+				"1": 1
+			},
+			"f": {},
+			"b": {},
+			"meta": {
+				"lastBranch": 0,
+				"lastFunction": 0,
+				"lastStatement": 2,
+				"seen": {
+					"s:2:0:2:Infinity": 0,
+					"s:3:10:3:11": 1
+				},
+				"fnNames": {}
+			}
+		}
+	}
+}

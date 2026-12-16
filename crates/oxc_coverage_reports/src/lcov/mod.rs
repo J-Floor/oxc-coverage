@@ -40,11 +40,41 @@ use oxc_coverage_types::{FileCoverage, FnEntry};
 
 use crate::projection::relative_source_path;
 
+/// Which LCOV dialect to write.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum LcovDialect {
+    /// The tool-friendly dialect described in the module documentation.
+    #[default]
+    Default,
+    /// Byte-for-byte istanbul-reports `lcovonly` records: function names as
+    /// they are, `FN:` on the declaration line, `BRDA:` on the branch's
+    /// `loc` line with the raw arm count (`0`, never `-`), and every map in
+    /// numeric id order. Files come in the order of istanbul-lib-report's
+    /// default `pkg` summarizer: by parent directory, then by path.
+    Istanbul,
+}
+
 /// Write an LCOV report to `out`. `root_dir` is used to relativize `SF:` paths.
 ///
 /// # Errors
 /// Returns [`io::Error`] if `out` fails to accept a write.
 pub fn write<W: io::Write>(root: &ReportNode, root_dir: &Path, out: &mut W) -> io::Result<()> {
+    write_dialect(root, root_dir, LcovDialect::Default, out)
+}
+
+/// Write an LCOV report in the given dialect.
+///
+/// # Errors
+/// Returns [`io::Error`] if `out` fails to accept a write.
+pub fn write_dialect<W: io::Write>(
+    root: &ReportNode,
+    root_dir: &Path,
+    dialect: LcovDialect,
+    out: &mut W,
+) -> io::Result<()> {
+    if dialect == LcovDialect::Istanbul {
+        return istanbul::write_report(root, root_dir, out);
+    }
     let mut emitter = LcovEmitter { out, root_dir };
     walk(root, &mut emitter)
 }
@@ -191,6 +221,8 @@ fn write_branches<W: io::Write>(out: &mut W, file: &FileCoverage) -> io::Result<
     writeln!(out, "BRH:{hit}")?;
     Ok(())
 }
+
+mod istanbul;
 
 #[cfg(test)]
 mod tests;

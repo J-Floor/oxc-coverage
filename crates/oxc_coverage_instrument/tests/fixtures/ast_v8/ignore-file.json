@@ -1,0 +1,32 @@
+{
+	"name": "ignore-file",
+	"url": "file:///fixtures/ignore-file.js",
+	"code": "/* istanbul ignore file */\nconst a = 1;\n",
+	"map": null,
+	"functions": [
+		{
+			"functionName": "",
+			"ranges": [
+				{
+					"startOffset": 0,
+					"endOffset": 191,
+					"count": 1
+				}
+			],
+			"isBlockCoverage": true
+		},
+		{
+			"functionName": "",
+			"ranges": [
+				{
+					"startOffset": 14,
+					"endOffset": 190,
+					"count": 1
+				}
+			],
+			"isBlockCoverage": true
+		}
+	],
+	"wrapperLength": 148,
+	"expected": {}
+}

@@ -60,6 +60,25 @@ pub fn extract_inline_source_map(source: &str) -> Option<serde_json::Value> {
     serde_json::from_str(&json).ok()
 }
 
+/// Like [`extract_inline_source_map`], but a trailing `data:` URL that is not
+/// a decodable JSON source map is an error instead of `None`.
+///
+/// Returns `Ok(None)` when `source` has no trailer or an external one.
+///
+/// # Errors
+///
+/// Returns a message when the trailer is a `data:` URL whose payload is not
+/// `application/json`, not decodable, or not JSON.
+pub fn try_extract_inline_source_map(source: &str) -> Result<Option<serde_json::Value>, String> {
+    let Some(url) = source_mapping_url_trailer(source) else { return Ok(None) };
+    if !url.starts_with("data:") {
+        return Ok(None);
+    }
+    extract_inline_source_map(source)
+        .map(Some)
+        .ok_or_else(|| "inline source map is not a decodable JSON data URL".to_owned())
+}
+
 /// Accepts both the standard (RFC 4648 §4) and the URL-safe (RFC 4648 §5)
 /// alphabet, and treats padding as optional.
 fn decode_base64(input: &str) -> Option<Vec<u8>> {

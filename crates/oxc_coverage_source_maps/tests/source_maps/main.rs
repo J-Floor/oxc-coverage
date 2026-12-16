@@ -16,3 +16,4 @@ mod orphan_counters;
 mod position_remapper;
 mod remap;
 mod store;
+mod trace;

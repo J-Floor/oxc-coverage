@@ -163,6 +163,7 @@
 //! - <https://github.com/istanbuljs/istanbuljs/tree/istanbul-lib-instrument-v6.0.3/packages/istanbul-lib-instrument>
 
 mod arrow_body;
+pub mod ast_v8;
 mod coverage_builder;
 mod instrument;
 mod pragma;

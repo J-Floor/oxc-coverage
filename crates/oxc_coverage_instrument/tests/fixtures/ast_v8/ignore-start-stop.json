@@ -1,0 +1,87 @@
+{
+	"name": "ignore-start-stop",
+	"url": "file:///fixtures/ignore-start-stop.js",
+	"code": "const a = 1;\n/* v8 ignore start */\nconst b = 2;\nfunction hidden() { return b; }\n/* v8 ignore stop */\nconst c = a + 1;\n",
+	"map": null,
+	"functions": [
+		{
+			"functionName": "",
+			"ranges": [
+				{
+					"startOffset": 0,
+					"endOffset": 269,
+					"count": 1
+				}
+			],
+			"isBlockCoverage": true
+		},
+		{
+			"functionName": "",
+			"ranges": [
+				{
+					"startOffset": 14,
+					"endOffset": 268,
+					"count": 1
+				}
+			],
+			"isBlockCoverage": true
+		},
+		{
+			"functionName": "hidden",
+			"ranges": [
+				{
+					"startOffset": 196,
+					"endOffset": 227,
+					"count": 0
+				}
+			],
+			"isBlockCoverage": false
+		}
+	],
+	"wrapperLength": 148,
+	"expected": {
+		"/fixtures/ignore-start-stop.js": {
+			"path": "/fixtures/ignore-start-stop.js",
+			"statementMap": {
+				"0": {
+					"start": {
+						"line": 1,
+						"column": 10
+					},
+					"end": {
+						"line": 1,
+						"column": 11
+					}
+				},
+				"1": {
+					"start": {
+						"line": 6,
+						"column": 10
+					},
+					"end": {
+						"line": 6,
+						"column": 15
+					}
+				}
+			},
+			"fnMap": {},
+			"branchMap": {},
+			"s": {
+				"0": 1,
+				"1": 1
+			},
+			"f": {},
+			"b": {},
+			"meta": {
+				"lastBranch": 0,
+				"lastFunction": 0,
+				"lastStatement": 2,
+				"seen": {
+					"s:1:10:1:11": 0,
+					"s:6:10:6:15": 1
+				},
+				"fnNames": {}
+			}
+		}
+	}
+}

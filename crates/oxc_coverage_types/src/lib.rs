@@ -12,6 +12,9 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize, ser::SerializeStruct};
 
+pub mod merge;
+pub use merge::{UnknownColumns, merge_coverage_map, merge_file_coverage};
+
 /// A coverage pragma comment that was found but not handled.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct UnhandledPragma {
@@ -173,7 +176,7 @@ pub struct FunctionIdentity {
 }
 
 /// A source location span with start and end positions.
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Location {
     /// First position of the span.
     pub start: Position,
@@ -186,14 +189,47 @@ pub struct Location {
 /// Istanbul allows `null` or missing fields for line/column when the position
 /// is unknown (e.g., empty `{}` objects for branch locations); these are
 /// coerced to `0` on deserialization.
-#[derive(Debug, Clone, Deserialize)]
+///
+/// A known line with an unknown column (`ast-v8-to-istanbul` writes
+/// `column: Infinity` for an end it cannot map, which JSON carries as `null`)
+/// keeps [`UNKNOWN_COLUMN`] and serializes back as `null`.
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Position {
     /// 1-based line number.
-    #[serde(default, deserialize_with = "deserialize_null_as_zero")]
     pub line: u32,
-    /// 0-based column number.
-    #[serde(default, deserialize_with = "deserialize_null_as_zero")]
+    /// 0-based column number, or [`UNKNOWN_COLUMN`].
     pub column: u32,
+}
+
+/// The column of a position whose line is known but whose column is not
+/// (`Infinity` in `ast-v8-to-istanbul`, `null` in JSON).
+pub const UNKNOWN_COLUMN: u32 = u32::MAX;
+
+impl Position {
+    /// Whether the line is known and the column is not.
+    pub const fn has_unknown_column(&self) -> bool {
+        self.line != 0 && self.column == UNKNOWN_COLUMN
+    }
+}
+
+impl<'de> Deserialize<'de> for Position {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        #[derive(Deserialize)]
+        struct RawPosition {
+            #[serde(default)]
+            line: Option<u32>,
+            #[serde(default)]
+            column: Option<u32>,
+        }
+        let raw = RawPosition::deserialize(deserializer)?;
+        Ok(match (raw.line, raw.column) {
+            (Some(line), None) if line != 0 => Self { line, column: UNKNOWN_COLUMN },
+            (line, column) => Self { line: line.unwrap_or(0), column: column.unwrap_or(0) },
+        })
+    }
 }
 
 impl Serialize for Position {
@@ -211,7 +247,11 @@ impl Serialize for Position {
 
         let mut state = serializer.serialize_struct("Position", 2)?;
         state.serialize_field("line", &self.line)?;
-        state.serialize_field("column", &self.column)?;
+        if self.has_unknown_column() {
+            state.serialize_field("column", &Option::<u32>::None)?;
+        } else {
+            state.serialize_field("column", &self.column)?;
+        }
         state.end()
     }
 }

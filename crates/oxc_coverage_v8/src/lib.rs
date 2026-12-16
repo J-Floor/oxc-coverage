@@ -41,7 +41,12 @@ use serde::{Deserialize, Serialize};
 
 use crate::source_index::SourceIndex;
 
-pub use crate::source_map_url::{extract_external_source_mapping_url, extract_inline_source_map};
+pub mod merge;
+pub use crate::merge::merge_script_functions;
+
+pub use crate::source_map_url::{
+    extract_external_source_mapping_url, extract_inline_source_map, try_extract_inline_source_map,
+};
 
 /// A function's coverage data as reported by the V8 inspector.
 ///

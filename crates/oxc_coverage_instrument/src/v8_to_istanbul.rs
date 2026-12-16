@@ -15,7 +15,7 @@ pub use oxc_coverage_v8::{V8CoverageRange, V8FunctionCoverage};
 use oxc_coverage_types::FileCoverage;
 use oxc_coverage_v8::{
     apply_v8_coverage_with_class_members, extract_external_source_mapping_url,
-    extract_inline_source_map,
+    try_extract_inline_source_map,
 };
 
 use crate::instrument::collect_for_v8_to_istanbul;
@@ -25,12 +25,16 @@ use crate::instrument::collect_for_v8_to_istanbul;
 pub enum V8ToIstanbulError {
     /// The source could not be parsed.
     Parse(String),
+    /// The inline source map, or the map the loader returned, is not a
+    /// decodable JSON source map.
+    SourceMap(String),
 }
 
 impl std::fmt::Display for V8ToIstanbulError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Parse(msg) => write!(f, "parse error: {msg}"),
+            Self::SourceMap(msg) => write!(f, "source map error: {msg}"),
         }
     }
 }
@@ -83,8 +87,10 @@ pub fn v8_to_istanbul(
 /// positions back to the original source in one chained call. Returning
 /// `None` leaves `inputSourceMap` unset.
 ///
-/// The loader is sync and infallible: side channels (disk I/O errors, HTTP
-/// failures) collapse to `None`. Caller-side URL resolution (relative paths,
+/// The loader is sync: side channels (disk I/O errors, HTTP failures)
+/// collapse to `None`. A map it does return must be JSON, and an inline map
+/// must decode; either failure is [`V8ToIstanbulError::SourceMap`] rather
+/// than a silently missing map. Caller-side URL resolution (relative paths,
 /// http schemes, file:// URIs) is intentionally not handled here.
 ///
 /// # Example
@@ -113,7 +119,9 @@ pub fn v8_to_istanbul(
 ///
 /// # Errors
 ///
-/// Returns [`V8ToIstanbulError::Parse`] if `source` cannot be parsed.
+/// Returns [`V8ToIstanbulError::Parse`] if `source` cannot be parsed, and
+/// [`V8ToIstanbulError::SourceMap`] if the inline map or the loaded map is
+/// not a JSON source map.
 pub fn v8_to_istanbul_with_loader<L>(
     source: &str,
     filename: &str,
@@ -137,12 +145,16 @@ where
     );
 
     if file_coverage.input_source_map.is_none() {
-        if let Some(inline_map) = extract_inline_source_map(source) {
+        if let Some(inline_map) =
+            try_extract_inline_source_map(source).map_err(V8ToIstanbulError::SourceMap)?
+        {
             file_coverage.input_source_map = Some(inline_map);
         } else if let Some(url) = extract_external_source_mapping_url(source)
             && let Some(json) = loader(url)
         {
-            file_coverage.input_source_map = serde_json::from_str::<serde_json::Value>(&json).ok();
+            let map = serde_json::from_str::<serde_json::Value>(&json)
+                .map_err(|error| V8ToIstanbulError::SourceMap(format!("{url}: {error}")))?;
+            file_coverage.input_source_map = Some(map);
         }
     }
 

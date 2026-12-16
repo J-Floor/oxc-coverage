@@ -1,0 +1,377 @@
+{
+	"name": "typescript",
+	"url": "file:///fixtures/typescript.ts",
+	"code": "class Square {\n  constructor(side) {\n    this.side = side;\n  }\n  area() {\n    return this.side ** 2;\n  }\n}\nfunction total(shapes) {\n  let sum = 0;\n  for (const shape of shapes) {\n    sum += shape.area();\n  }\n  return sum > 10 ? sum : 0;\n}\ntotal([new Square(2), new Square(3)]);\nconst unicode = \"h\\xE9llo \\u{1F600} w\\xF6rld\";\nconst after = unicode.length > 3 && \"ok\";\n",
+	"map": {
+		"version": 3,
+		"sources": [
+			"file:///fixtures/typescript.ts"
+		],
+		"sourcesContent": [
+			"interface Shape { area(): number }\nclass Square implements Shape {\n  constructor(private readonly side: number) {}\n  area(): number { return this.side ** 2; }\n}\nfunction total(shapes: Shape[]): number {\n  let sum = 0;\n  for (const shape of shapes) { sum += shape.area(); }\n  return sum > 10 ? sum : 0;\n}\ntotal([new Square(2), new Square(3)]);\nconst unicode = \"héllo 😀 wörld\"; const after = unicode.length > 3 && \"ok\";\n"
+		],
+		"mappings": "AACA,MAAM,OAAwB;AAAA,EAC5B,YAA6B,MAAc;AAAd;AAAA,EAAe;AAAA,EAC5C,OAAe;AAAE,WAAO,KAAK,QAAQ;AAAA,EAAG;AAC1C;AACA,SAAS,MAAM,QAAyB;AACtC,MAAI,MAAM;AACV,aAAW,SAAS,QAAQ;AAAE,WAAO,MAAM,KAAK;AAAA,EAAG;AACnD,SAAO,MAAM,KAAK,MAAM;AAC1B;AACA,MAAM,CAAC,IAAI,OAAO,CAAC,GAAG,IAAI,OAAO,CAAC,CAAC,CAAC;AACpC,MAAM,UAAU;AAAkB,MAAM,QAAQ,QAAQ,SAAS,KAAK;",
+		"names": []
+	},
+	"functions": [
+		{
+			"functionName": "",
+			"ranges": [
+				{
+					"startOffset": 0,
+					"endOffset": 518,
+					"count": 1
+				}
+			],
+			"isBlockCoverage": true
+		},
+		{
+			"functionName": "",
+			"ranges": [
+				{
+					"startOffset": 14,
+					"endOffset": 517,
+					"count": 1
+				}
+			],
+			"isBlockCoverage": true
+		},
+		{
+			"functionName": "Square",
+			"ranges": [
+				{
+					"startOffset": 165,
+					"endOffset": 210,
+					"count": 2
+				}
+			],
+			"isBlockCoverage": true
+		},
+		{
+			"functionName": "area",
+			"ranges": [
+				{
+					"startOffset": 213,
+					"endOffset": 252,
+					"count": 2
+				}
+			],
+			"isBlockCoverage": true
+		},
+		{
+			"functionName": "total",
+			"ranges": [
+				{
+					"startOffset": 255,
+					"endOffset": 386,
+					"count": 1
+				},
+				{
+					"startOffset": 325,
+					"endOffset": 355,
+					"count": 2
+				},
+				{
+					"startOffset": 380,
+					"endOffset": 383,
+					"count": 0
+				}
+			],
+			"isBlockCoverage": true
+		}
+	],
+	"wrapperLength": 148,
+	"expected": {
+		"/fixtures/typescript.ts": {
+			"path": "/fixtures/typescript.ts",
+			"statementMap": {
+				"0": {
+					"start": {
+						"line": 3,
+						"column": 31
+					},
+					"end": {
+						"line": 3,
+						"column": 45
+					}
+				},
+				"1": {
+					"start": {
+						"line": 4,
+						"column": 19
+					},
+					"end": {
+						"line": 4,
+						"column": 42
+					}
+				},
+				"2": {
+					"start": {
+						"line": 7,
+						"column": 12
+					},
+					"end": {
+						"line": 7,
+						"column": null
+					}
+				},
+				"3": {
+					"start": {
+						"line": 8,
+						"column": 2
+					},
+					"end": {
+						"line": 8,
+						"column": null
+					}
+				},
+				"4": {
+					"start": {
+						"line": 8,
+						"column": 32
+					},
+					"end": {
+						"line": 8,
+						"column": 53
+					}
+				},
+				"5": {
+					"start": {
+						"line": 9,
+						"column": 2
+					},
+					"end": {
+						"line": 9,
+						"column": null
+					}
+				},
+				"6": {
+					"start": {
+						"line": 11,
+						"column": 0
+					},
+					"end": {
+						"line": 11,
+						"column": null
+					}
+				},
+				"7": {
+					"start": {
+						"line": 12,
+						"column": 16
+					},
+					"end": {
+						"line": 12,
+						"column": 34
+					}
+				},
+				"8": {
+					"start": {
+						"line": 12,
+						"column": 48
+					},
+					"end": {
+						"line": 12,
+						"column": null
+					}
+				}
+			},
+			"fnMap": {
+				"0": {
+					"name": "constructor",
+					"decl": {
+						"start": {
+							"line": 3,
+							"column": 2
+						},
+						"end": {
+							"line": 3,
+							"column": 31
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 3,
+							"column": 45
+						},
+						"end": {
+							"line": 3,
+							"column": null
+						}
+					},
+					"line": 3
+				},
+				"1": {
+					"name": "area",
+					"decl": {
+						"start": {
+							"line": 4,
+							"column": 2
+						},
+						"end": {
+							"line": 4,
+							"column": 17
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 4,
+							"column": 17
+						},
+						"end": {
+							"line": 4,
+							"column": null
+						}
+					},
+					"line": 4
+				},
+				"2": {
+					"name": "total",
+					"decl": {
+						"start": {
+							"line": 6,
+							"column": 9
+						},
+						"end": {
+							"line": 6,
+							"column": 15
+						}
+					},
+					"loc": {
+						"start": {
+							"line": 6,
+							"column": 40
+						},
+						"end": {
+							"line": 10,
+							"column": null
+						}
+					},
+					"line": 6
+				}
+			},
+			"branchMap": {
+				"0": {
+					"loc": {
+						"start": {
+							"line": 9,
+							"column": 9
+						},
+						"end": {
+							"line": 9,
+							"column": null
+						}
+					},
+					"type": "cond-expr",
+					"locations": [
+						{
+							"start": {
+								"line": 9,
+								"column": 20
+							},
+							"end": {
+								"line": 9,
+								"column": 26
+							}
+						},
+						{
+							"start": {
+								"line": 9,
+								"column": 26
+							},
+							"end": {
+								"line": 9,
+								"column": null
+							}
+						}
+					],
+					"line": 9
+				},
+				"1": {
+					"loc": {
+						"start": {
+							"line": 12,
+							"column": 48
+						},
+						"end": {
+							"line": 12,
+							"column": null
+						}
+					},
+					"type": "binary-expr",
+					"locations": [
+						{
+							"start": {
+								"line": 12,
+								"column": 48
+							},
+							"end": {
+								"line": 12,
+								"column": 70
+							}
+						},
+						{
+							"start": {
+								"line": 12,
+								"column": 70
+							},
+							"end": {
+								"line": 12,
+								"column": null
+							}
+						}
+					],
+					"line": 12
+				}
+			},
+			"s": {
+				"0": 2,
+				"1": 2,
+				"2": 1,
+				"3": 1,
+				"4": 2,
+				"5": 1,
+				"6": 1,
+				"7": 1,
+				"8": 1
+			},
+			"f": {
+				"0": 2,
+				"1": 2,
+				"2": 1
+			},
+			"b": {
+				"0": [
+					1,
+					0
+				],
+				"1": [
+					1,
+					1
+				]
+			},
+			"meta": {
+				"lastBranch": 2,
+				"lastFunction": 3,
+				"lastStatement": 9,
+				"seen": {
+					"f:3:2:3:31": 0,
+					"s:3:31:3:45": 0,
+					"f:4:2:4:17": 1,
+					"s:4:19:4:42": 1,
+					"f:6:9:6:15": 2,
+					"s:7:12:7:Infinity": 2,
+					"s:8:2:8:Infinity": 3,
+					"s:8:32:8:53": 4,
+					"s:9:2:9:Infinity": 5,
+					"b:9:20:9:26:9:26:9:Infinity": 0,
+					"s:11:0:11:Infinity": 6,
+					"s:12:16:12:34": 7,
+					"s:12:48:12:Infinity": 8,
+					"b:12:48:12:70:12:70:12:Infinity": 1
+				},
+				"fnNames": {}
+			}
+		}
+	}
+}

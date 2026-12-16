@@ -2,8 +2,12 @@
 
 use std::fmt::Write as _;
 
-/// Node's `fileURLToPath` for POSIX: an error for a non-`file:` URL, a host
-/// other than `localhost`, or an encoded `/`.
+/// Node's `fileURLToPath` for POSIX.
+///
+/// # Errors
+///
+/// A non-`file:` URL, a host other than `localhost`, an encoded `/`, or a
+/// path that is not UTF-8 once decoded.
 pub fn file_url_to_path(url: &str) -> Result<String, String> {
     let rest = url.strip_prefix("file://").ok_or_else(|| format!("not a file URL: {url}"))?;
     let (host, path) = match rest.find('/') {
@@ -14,8 +18,7 @@ pub fn file_url_to_path(url: &str) -> Result<String, String> {
         return Err(format!("file URL host must be \"localhost\" or empty: {url}"));
     }
     let path = path.split(['?', '#']).next().unwrap_or(path);
-    let lower = path.to_ascii_lowercase();
-    if lower.contains("%2f") {
+    if path.contains("%2f") || path.contains("%2F") {
         return Err(format!("file URL path must not include encoded / characters: {url}"));
     }
     percent_decode(path).ok_or_else(|| format!("file URL path is not valid UTF-8: {url}"))

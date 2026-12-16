@@ -10,6 +10,13 @@ struct Run {
     count: u32,
 }
 
+struct Range {
+    start: u32,
+    end: u32,
+    count: u32,
+    order: usize,
+}
+
 /// Counts per code unit: the most specific (smallest) V8 range wins; equal
 /// sizes go to the range that ends later, then to the range listed later.
 pub struct Counts {
@@ -20,12 +27,6 @@ impl Counts {
     pub fn new(functions: &[V8FunctionCoverage]) -> Self {
         if functions.is_empty() {
             return Self { runs: Vec::new() };
-        }
-        struct Range {
-            start: u32,
-            end: u32,
-            count: u32,
-            order: usize,
         }
         let mut ranges: Vec<Range> = functions
             .iter()

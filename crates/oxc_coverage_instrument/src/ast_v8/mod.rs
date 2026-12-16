@@ -768,7 +768,7 @@ impl FileData {
         } else {
             let index = self.functions.len();
             self.seen.insert(key, index);
-            let name = name.map(|name| self.unique_name(name));
+            let name = name.map(|name| self.unique_name(&name));
             let line = loc.start.line;
             let name = name.unwrap_or_else(|| format!("(anonymous_{index})"));
             self.functions.push((FnEntry { name, line, decl, loc }, 0));
@@ -777,14 +777,14 @@ impl FileData {
         self.functions[index].1 += u64::from(hits);
     }
 
-    fn unique_name(&mut self, name: String) -> String {
-        let mut count = self.function_names.get(&name).copied().unwrap_or(0) + 1;
-        let mut unique = if count > 1 { format!("{name}_{count}") } else { name.clone() };
+    fn unique_name(&mut self, name: &str) -> String {
+        let mut count = self.function_names.get(name).copied().unwrap_or(0) + 1;
+        let mut unique = if count > 1 { format!("{name}_{count}") } else { name.to_owned() };
         while self.function_names.contains_key(&unique) {
             count += 1;
             unique = format!("{name}_{count}");
         }
-        self.function_names.insert(name.clone(), count);
+        self.function_names.insert(name.to_owned(), count);
         if unique != name {
             self.function_names.insert(unique.clone(), 0);
         }

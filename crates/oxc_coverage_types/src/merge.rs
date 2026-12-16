@@ -109,6 +109,7 @@ pub fn merge_file_coverage(
     target.branch_map = branch_map;
 }
 
+#[expect(clippy::ptr_arg, reason = "merge_prop adds hits of the map's value type, `Vec<u32>`")]
 fn add_arms(a: &Vec<u32>, b: &Vec<u32>) -> Vec<u32> {
     a.iter()
         .enumerate()
@@ -184,8 +185,8 @@ fn merge_prop<H: Clone, M: Clone>(
         theirs.set(key, incoming_hits[id].clone(), meta.clone());
     }
     if unknown {
-        ours = resolve_unknown_end_columns(ours, &theirs);
-        theirs = resolve_unknown_end_columns(theirs, &ours);
+        ours = resolve_unknown_end_columns(&ours, &theirs);
+        theirs = resolve_unknown_end_columns(&theirs, &ours);
     }
     let mut merged: Table<H, M> = Table::new();
     for (key, hits, meta) in &ours.rows {
@@ -232,7 +233,7 @@ fn has_unknown_end_column(key: &str) -> bool {
 }
 
 fn resolve_unknown_end_columns<H: Clone, M: Clone>(
-    table: Table<H, M>,
+    table: &Table<H, M>,
     other: &Table<H, M>,
 ) -> Table<H, M> {
     // Prefix (key without its end column) -> the unique other key, or `None`
@@ -373,21 +374,18 @@ fn rename_conflicting_functions(fn_map: &mut std::collections::BTreeMap<String, 
         if seen.insert(entry.name.clone()) {
             continue;
         }
-        let renamed = match anonymous_index(&entry.name) {
-            Some(index) => {
-                let mut next = index + 1;
-                while seen.contains(&format!("(anonymous_{next})")) {
-                    next += 1;
-                }
-                format!("(anonymous_{next})")
+        let renamed = if let Some(index) = anonymous_index(&entry.name) {
+            let mut next = index + 1;
+            while seen.contains(&format!("(anonymous_{next})")) {
+                next += 1;
             }
-            None => {
-                let mut next = 2u64;
-                while seen.contains(&format!("{}_{next}", entry.name)) {
-                    next += 1;
-                }
-                format!("{}_{next}", entry.name)
+            format!("(anonymous_{next})")
+        } else {
+            let mut next = 2u64;
+            while seen.contains(&format!("{}_{next}", entry.name)) {
+                next += 1;
             }
+            format!("{}_{next}", entry.name)
         };
         entry.name.clone_from(&renamed);
         seen.insert(renamed);

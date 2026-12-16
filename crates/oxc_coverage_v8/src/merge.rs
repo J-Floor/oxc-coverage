@@ -64,7 +64,7 @@ fn compare_functions(a: &V8FunctionCoverage, b: &V8FunctionCoverage) -> std::cmp
 fn normalize_function(mut function: V8FunctionCoverage) -> V8FunctionCoverage {
     function.ranges.sort_by(compare_ranges);
     let mut arena = Arena::default();
-    if let Some(root) = arena.from_sorted_ranges(&function.ranges) {
+    if let Some(root) = arena.build_from_sorted_ranges(&function.ranges) {
         arena.normalize(root);
         function.ranges = arena.to_ranges(root);
     }
@@ -78,7 +78,7 @@ fn merge_functions(functions: &[&V8FunctionCoverage]) -> V8FunctionCoverage {
     let mut arena = Arena::default();
     let trees: Vec<usize> = functions
         .iter()
-        .filter_map(|function| arena.from_sorted_ranges(&function.ranges))
+        .filter_map(|function| arena.build_from_sorted_ranges(&function.ranges))
         .collect();
     let root = arena.merge_trees(&trees).expect("at least two functions");
     arena.normalize(root);
@@ -111,7 +111,7 @@ impl Arena {
     }
 
     /// `RangeTree.fromSortedRanges`.
-    fn from_sorted_ranges(&mut self, ranges: &[V8CoverageRange]) -> Option<usize> {
+    fn build_from_sorted_ranges(&mut self, ranges: &[V8CoverageRange]) -> Option<usize> {
         let mut root = None;
         let mut stack: Vec<(usize, i64)> = Vec::new();
         for range in ranges {

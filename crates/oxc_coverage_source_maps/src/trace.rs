@@ -149,9 +149,8 @@ impl TraceMap {
             .map(|(line, text)| {
                 let line = u32::try_from(line).unwrap_or(u32::MAX);
                 let mut segments = Vec::new();
-                let mut column = 0u32;
                 let mut in_word = false;
-                for unit in text.encode_utf16() {
+                for (column, unit) in (0u32..).zip(text.encode_utf16()) {
                     let word = unit < 0x80 && {
                         let byte = u8::try_from(unit).unwrap_or_default();
                         byte.is_ascii_alphanumeric() || byte == b'_'
@@ -160,7 +159,6 @@ impl TraceMap {
                         segments.push(Segment { column, source: Some((0, line, column)) });
                     }
                     in_word = word;
-                    column += 1;
                 }
                 segments
             })
@@ -271,10 +269,10 @@ fn trace_segment(segments: &[Segment], column: Column, bias: TraceBias) -> Optio
     if found {
         index = match bias {
             TraceBias::GreatestLowerBound => {
-                lower_bound_index(segments, needle, index, |s| u64::from(s.column))
+                lower_bound_index(segments, &needle, index, |s| u64::from(s.column))
             }
             TraceBias::LeastUpperBound => {
-                upper_bound_index(segments, needle, index, |s| u64::from(s.column))
+                upper_bound_index(segments, &needle, index, |s| u64::from(s.column))
             }
         };
     } else if bias == TraceBias::LeastUpperBound {
@@ -301,17 +299,17 @@ fn binary_search<T, K: Ord + Copy>(items: &[T], needle: K, key: impl Fn(&T) -> K
     (low - 1, false)
 }
 
-fn lower_bound_index<T, K: Eq>(items: &[T], needle: K, index: i64, key: impl Fn(&T) -> K) -> i64 {
+fn lower_bound_index<T, K: Eq>(items: &[T], needle: &K, index: i64, key: impl Fn(&T) -> K) -> i64 {
     let mut index = usize::try_from(index).unwrap_or_default();
-    while index > 0 && key(&items[index - 1]) == needle {
+    while index > 0 && key(&items[index - 1]) == *needle {
         index -= 1;
     }
     i64::try_from(index).unwrap_or_default()
 }
 
-fn upper_bound_index<T, K: Eq>(items: &[T], needle: K, index: i64, key: impl Fn(&T) -> K) -> i64 {
+fn upper_bound_index<T, K: Eq>(items: &[T], needle: &K, index: i64, key: impl Fn(&T) -> K) -> i64 {
     let mut index = usize::try_from(index).unwrap_or_default();
-    while index + 1 < items.len() && key(&items[index + 1]) == needle {
+    while index + 1 < items.len() && key(&items[index + 1]) == *needle {
         index += 1;
     }
     i64::try_from(index).unwrap_or_default()

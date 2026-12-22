@@ -196,6 +196,11 @@ struct MemberSpan {
 enum ArmMatch {
     /// Both range ends sit within [`ARM_TOLERANCE`] of the arm body span.
     Near,
+    /// As `Near` for an operand of `&&`, `||` or `??`, except that the range
+    /// does not start inside the operand: V8 starts it at or before the
+    /// operand, and a range that starts later belongs to a part of it, such as
+    /// an optional chain.
+    Operand,
     /// As `Near`, then against the arm [`Location`]. An `if` arm location is
     /// the whole statement, so its body span comes first.
     NearOrLocation,
@@ -363,14 +368,23 @@ impl CoverageContext<'_> {
         let (body_start, body_end) = self.arm_utf16_span(arm_loc, body_byte_span);
         let (location_start, location_end) = self.location_utf16_span(arm_loc);
         match mode {
-            ArmMatch::Near => self.best_arm_range_count(body_start, body_end),
-            ArmMatch::NearOrLocation => self
-                .best_arm_range_count(body_start, body_end)
-                .or_else(|| self.best_arm_range_count(location_start, location_end)),
+            ArmMatch::Operand => self.best_arm_range_count(body_start, body_end, body_start),
+            ArmMatch::Near => self.best_arm_range_count(
+                body_start,
+                body_end,
+                body_start.saturating_add(ARM_TOLERANCE),
+            ),
+            ArmMatch::NearOrLocation => {
+                self.best_arm_range_count(body_start, body_end, body_start).or_else(|| {
+                    self.best_arm_range_count(location_start, location_end, location_start)
+                })
+            }
             ArmMatch::Window if body_byte_span.is_some() => {
                 self.window_arm_range_count(body_start, location_start, location_end, body_end)
             }
-            ArmMatch::Window => self.best_arm_range_count(location_start, location_end),
+            ArmMatch::Window => {
+                self.best_arm_range_count(location_start, location_end, location_start)
+            }
         }
     }
 
@@ -467,10 +481,10 @@ impl CoverageContext<'_> {
     /// The count of the nearest V8 range whose start and end both sit within
     /// [`ARM_TOLERANCE`] code units of `[arm_start, arm_end)`, breaking ties towards
     /// the narrower range.
-    fn best_arm_range_count(&self, arm_start: u32, arm_end: u32) -> Option<u32> {
+    fn best_arm_range_count(&self, arm_start: u32, arm_end: u32, last_start: u32) -> Option<u32> {
         let mut best: Option<(V8CoverageRange, u32)> = None;
         let lower = arm_start.saturating_sub(ARM_TOLERANCE);
-        let upper = arm_start.saturating_add(ARM_TOLERANCE);
+        let upper = last_start;
         let start = self.arm_ranges.partition_point(|r| r.start_offset < lower);
         for r in &self.arm_ranges[start..] {
             if r.start_offset > upper {
@@ -517,7 +531,11 @@ impl CoverageContext<'_> {
 ///   smallest range that contains the start of the branch, minus the counts of
 ///   the other arms. When one range covers both `cond-expr` arms, each arm gets
 ///   the count of that range.
-/// - An `if` body, a `switch` case, a `binary-expr` operand and a `default-arg`
+/// - The first operand of a `binary-expr` runs each time the expression does. It
+///   gets the count of the smallest range that contains the start of the
+///   expression, and 0 in a statement that never ran.
+/// - An `if` body, a `switch` case, a later `binary-expr` operand and a
+///   `default-arg`
 ///   value get the count of the smallest range that contains the arm.
 ///
 /// V8 has no range for a default value, so a `default-arg` arm gets the call
@@ -695,6 +713,17 @@ fn apply_branch_counts(
     arm_body_byte_spans: &BTreeMap<String, Vec<(u32, u32)>>,
     context: &CoverageContext<'_>,
 ) {
+    // The statements with their counts, to look up the one around a branch.
+    let statements: Vec<V8CoverageRange> = file_coverage
+        .statement_map
+        .iter()
+        .map(|(id, loc)| {
+            let (start_offset, end_offset) = context.location_utf16_span(loc);
+            let count = file_coverage.s.get(id).copied().unwrap_or(0);
+            V8CoverageRange { start_offset, end_offset, count }
+        })
+        .collect();
+    let statement_index = RangeIndex::new(statements.iter().copied());
     for (id, branch_entry) in &file_coverage.branch_map {
         let Some(slot) = file_coverage.b.get_mut(id) else {
             continue;
@@ -704,6 +733,7 @@ fn apply_branch_counts(
         let complete = branch_entry.locations.len() == 2;
         let mode = match branch_entry.branch_type.as_str() {
             "if" => ArmMatch::NearOrLocation,
+            "binary-expr" => ArmMatch::Operand,
             "cond-expr" => ArmMatch::Window,
             _ => ArmMatch::Near,
         };
@@ -714,6 +744,22 @@ fn apply_branch_counts(
         let mut has_remainder_arm = false;
         for (arm_idx, loc) in branch_entry.locations.iter().enumerate() {
             let body = body_span(arm_idx);
+            // The first operand of a logical expression runs each time the
+            // expression does, so V8 has no range for it: a range there is one
+            // of its parts, such as an optional chain.
+            if arm_idx == 0 && matches!(mode, ArmMatch::Operand) {
+                let (start, _) = context.location_utf16_span(&branch_entry.loc);
+                let at_start = context
+                    .smallest_block_range_count(start, start.saturating_add(1), false)
+                    .unwrap_or(0);
+                // The expression does not run more often than a statement
+                // around it that never ran.
+                let never_ran = statement_index
+                    .narrowest_containing(start, |_| true)
+                    .is_some_and(|statement| statements[statement].count == 0);
+                counts.push(Some(if never_ran { 0 } else { at_start }));
+                continue;
+            }
             let count =
                 context.tight_arm_count(loc, body, mode).or_else(|| match MissingArmRule::for_arm(
                     &branch_entry.branch_type,
